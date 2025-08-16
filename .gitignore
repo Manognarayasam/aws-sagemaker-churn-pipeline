@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/*.csv
+data/*.parquet
+data/raw/*
+!data/sample_raw.json
+
+# AWS / creds
+.aws/
+credentials
+*/credentials
+
+# OS
+.DS_Store
+Thumbs.db

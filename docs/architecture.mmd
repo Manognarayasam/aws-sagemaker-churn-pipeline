@@ -1,0 +1,12 @@
+
+```mermaid
+flowchart LR
+    A[Local CSV<br/>Telco-Customer-Churn.csv] --> B[ETL (Pandas)]
+    B --> C[(S3 processed: train/val/test.csv)]
+    C --> D[SageMaker Training<br/>XGBoost (built-in)]
+    D --> E[(S3: model.tar.gz)]
+    E --> F[SageMaker Endpoint<br/>HTTPS]
+    G[Client (boto3/SDK)] --> F
+    F --> H[Predictions<br/>Churn probability]
+    F -. logs .-> I[CloudWatch]
+```
